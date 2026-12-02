@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consulta de nota final | SIG · UNAP</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #162c27; background: #eef4ef; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+main { width: min(100%, 34rem); background: white; border: 1px solid #cbd9cf; border-top: 5px solid #18553f; border-radius: 20px; padding: clamp(24px, 6vw, 48px); box-shadow: 0 18px 50px #193d2b15; }
+.course { color: #18553f; font-weight: 700; margin: 0; }
+h1 { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.05; margin: .65rem 0; letter-spacing: -.045em; }
+p { line-height: 1.55; }
+label { display: block; font-weight: 700; margin: 1.75rem 0 .5rem; }
+input, button { width: 100%; font: inherit; padding: .85rem; border-radius: 9px; }
+input { border: 1px solid #71857a; }
+button { margin-top: .75rem; border: 0; background: #18553f; color: white; font-weight: 700; cursor: pointer; }
+button:hover { background: #0e4030; }
+:focus-visible { outline: 3px solid #287853; outline-offset: 3px; }
+.status { margin: .75rem 0 0; }
+output { display: block; margin-top: 1rem; padding: 1rem; background: #edf6ef; border-radius: 9px; }
+output[hidden] { display: none; }
+strong { display: block; font-size: 2rem; }
+</style>
+</head>
+<body>
+<main>
+<p class="course">UNAP · Sistemas de Información Geográfica · 2026-II</p>
+<h1>Consulta tu nota final</h1>
+<p>Ingresa el código privado que te entregó el docente.</p>
+<form id="consulta" novalidate>
+<label for="codigo">Código privado</label>
+<input id="codigo" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+<button type="submit">Consultar nota</button>
+</form>
+<p id="estado" class="status" role="status"></p>
+<output id="resultado" for="codigo" hidden>Nota final<strong id="nota"></strong></output>
+<noscript>Activa JavaScript para consultar tu nota.</noscript>
+</main>
+<script type="application/json" id="registros">{"be89f2b3ab4c45fbe591b6b8a8f5134dfa2c46f67718d6483f159daea4f6de09":["qZoYPCSOxkiPifD7","ZWhLKp9yDAMce0Bydj7kJzd0"],"5fccb511ff5ba753df39ae45abd8555bedda008b37b50c47b8c993891234138a":["/yrx1JgWSc6HyQcA","J+F1sni56b7+3VYtjXCeGLDT"],"ba676153939175a26e4a5b734b3c2a654f81c62e8bc180de365de666108d352f":["Lz7D64UMdofRO1En","lzr2tiYvK00mOLkNfbcP1vdQ"],"213baf40a9b805ac778a55c3c888ac1420a89a8391bfa016bb8724e6f6fc6868":["BXx5+KwHghPYBflD","87OQ4rjF3eHMw/GPRZgTMhus"],"b06a980a18ff647f4d4063d489e829300cda6a3cdfcc6114e2d41f75692f0c67":["OxSDzawLkUeBrnod","dmujckxiqfUaucO8NJylcEsu"],"f770e4a316e4cc9f07eb31ccda0345db9f6b538710005290a8264bb0ce9b0ab5":["HGDjkveDIdIJF0LK","/d4BU/isoLwA9CgX6E+HXGn8"],"bbdcf259c52e17ccbd3041a414b6308ff8a90ee59298e0eef6f2bb2e49153428":["RMgplDPpvidNaiON","Y9B3GyzB5V/C9lNh+u3QypKB"],"e17df9724cbef6f31942d85abe234005bfcd0be691bd615164e26f25b335f615":["xFywfDh3fr3Ce8pK","gtJbrMHiQ44v3fdN8GLJ6/Lx"],"aae88132d3dcebe364e1ada645ccc86f7553e3a1de5147c83ba8caa9cbb03ec0":["r1HJzwVX73qxElHg","BwOQSGnHF2PH2PSacnx2UFOe"],"3553c5a32df7eed1e0f32280041bb53ad466608329f75460e08e1bf42f392ea7":["+m2YYWvgQwVUI9KT","UxGl6TbgeMidx0eBGhllwFJ2"],"3d56320cf3c62314817f97e790cb014907c44934b4c88ddad93ec0e7ade5f5d8":["lLhoLh1fGQ1zY24g","4szlVt92fb5F3OaXHhXROYCm"],"ab683bedcf451c58a70a8adfe77e25aab89208cb47dfe033ebc50ebcfad7e96c":["918ZjeID9RYBuxjW","gRqsUEoRA5RFsyrbwL1zzkNG"],"1d8bff5e7196afc0441981ddaf96d191c33ea95bc15b6d33b5e3a522f28f7069":["5QcsxLS6/3RvdFD3","QlvEVrNl5oZTVXRQABHTQrql"],"1ee1f29f983f6b415c560d100f8b719ab5030ff3c9fd6f435206c5db2d59bf3c":["PVoy3c/LY8erEEZ4","TJJve/RY5O69xSDrKshNxHkN"],"8e9d60178290d615429ceb196e7b57160dd3ad67670ab5e727a9fd69bb014da8":["VeOQ+hWZzqFCbOH9","9O+mey2eprhGEcSbvuEB+PlA"],"95647db30a0404821fdb901dec4a6663a4f8490bea018740aa361f3b3632a21c":["zHiIpZk72tZFLHwi","xwNUb/ywcnem0aiOeKRITEUe"],"262c9dc66e78b29ff6f987d4ee972eae0394d8541437f80a2757fdb607277a1f":["WIxYUtXLYWd4DEy0","gtdMK4UatvYcDYB2jyZ8FaxV"],"ab60fae3ea354b7a41dfe5fe2eb541d28a7c3de835bc6c195509b5fd1ca2c109":["TIN9nJod8khUMsWH","HrfOqFM2x1ojtOSdvMP3Zkpi"],"21462588f2809a16e0388b291d4905d49237e91d664affd42dcce982554a563b":["JS8nvi8JaQf0ArI9","WbZCXsMPfbw10CJ+Sot/OO42"],"00a08fd622e30b35b66eed020f92bb705922109712478820b2d56e4cd4d5e3b2":["J1IsmL0CIrvNFFMV","9A1jGecVGTL5ZV8+NMvcKRE+"],"b8d759155abe9c308d21ca63517888fb8ba80304b11caf27b864f27a3aeb57b5":["MM8fE9ZF8dvr3VD3","WkDEWXVc6w4PSQeoyIsMpJW0"],"b0707c874474141a99b9371d4f64b853296eb90ea52a3767e40ef99b4db8396a":["ff1EO0srz7Ch5otw","j2eQXLed4/I6LuVrS9pcOekW"],"7e27b55b1a446cb0492fe1fbce8f7580d1566226a44956d526dd434b750f03c4":["k92MHzIatIlRs4Yf","Xr/6fu6wyPsV8A1jeeHKMEnF"],"91cd7438d37ff7f4bcc63cd57966bbcd3de3bf1ebbfe6e240fdf5274da4c4d9d":["MOpRKmlP+KkqnVhz","Pu+HM5DZO2v+3VHcVsVNhOwZ"],"082f3e9f971991a25fb50b3d9f22b4660ee4ea62eddebee6d8980bfe21381c2b":["MvNYdnulBwRIveGw","AvYFPd8pF7984KqXQ83C0+lq"],"782a674c7482f601c16c0031a2a99039e3f5ad2a8d36f4a6213be4a920fb2034":["l9zKJyIX1c9MxDGG","PAcUAqUijIk+9IfzhpGFrvNq"],"d7f2984343ab6bd84c585c95035d9ef41057e2d65e42cbac71bcb6c8f9181d97":["xW1iigGDmpjqeljh","WwrVP97ieLXbIeIrSPv9u1uF"],"cc3d0545daa20d926e539d029898527d40bfb3348d240df437c4c1c6657990f9":["Zi2k7zWCid5XPk6b","LFBuXqCWS4t5FK0tVMSIFwyd"],"814692d8e56d439f2d7c629cf8e53ee398eddda68ab21c5b018339f196c5d622":["AbBSRPG+3tfO8dw/","ix8eOtY2tAfRltJz4ZPm40hD"],"7f61ac213b1396f8fc3d1722a1e627c2417034709522b9d475094a13a04fb22f":["soWOTXHs6yvYbtFY","Uj4hSwcHhOBm/zO17Z4oRE4A"],"6ed2345a5386bd733acfa9ee8f24abf8b091d46b00e5cfccc42f1f26560cfc9f":["9lqdLO39khKE0UNW","Sv95tX07T7bw51TcKIfZNm+y"],"059a5478393dee0cac44ca3796817628e827fbeeb3d95a4b647289483bddcd34":["ZuIm7cqR8GOt/Z3O","MaF5XFJ+KIuVmu0/98MQeMNr"],"5de8889a1ff7f710e5abf3ad7e7cbfd55aeacc1f5e4cd458c0e0e6f0db86a81d":["Ptd/zqZu4+KKQdI5","psCcAqwGM8w2LdimddZg9To0"],"6345101eec3ae8a2a2439d5dcacd3be2a16df7aeb17f145586e04484f8238c94":["qrErUUAC4kXG6PNk","TjBZFD5UBRRJk0BvPFcQfG34"],"68a08f71887a7f841c66d3aa1253ee29d0eb251da232b25bd3857b3ad6d7346c":["lpWn/TS8G1qQF362","f+mL7v69s1hWAFaL9Q3ee87/"],"10fb477d8604b9332b672c85233e699d837a516defdd6c984d41b1a1a4493593":["uWXtYOM57ftOb7Wk","mhL7mzatty2rWRpTt9u3JnfY"],"958c9bb8389ec0758abad6c147001f128e7f7090de289cb3e7ecc1c19e06a74d":["dNyQu/Xtdd6Qcnnb","S55SsrwnrT5+K/4Jo99cnPwR"],"a13904cdafdb6239b539909b2a0874d36e4905d315e434663632402afcff9ab3":["sgDngzwsXqf4UEmw","wiOrjbnEDGvyBkoeDKP8snF3"],"10f08ea41b76dd394daa47b94da08a37942e7f7e85e3b1e0a144dd75a1c59bfb":["7OVUQwtN6FHhZNhD","IC0Ty/1Rti+q9KBgoZpebitM"],"7cc93ba49797faa6eba985fc880fb992b250d214d5bb397b0a09e6332fee30d2":["82yvw7k2t4ehkWm4","YLkWhNTaetkn02QMlXga663u"],"78b8b26a2bf9de3083d5956d56470bd3c66f343d860e13904bc5751932b7ca81":["ES6iPNJzLkqLSCsE","oGA2sNBHebbwFXDKA2Ux0lAm"],"a14b2ca659deb522ce1187405fc32e6e6e065c047e86a514e62955a45fee8220":["WZA4lvErGxDtd+Fh","o9hw0fyLlwVp0nisB/kq3TmP"],"8796b0216d875261399ad27d1d9d57ceb709962cf34392f4963a924c4ab6bc56":["eM+s3+pC2/g8GM/7","g0/KF5s+kV1sZsRK8eZ+KUv+"],"eceb7501152b6969e516630528c51735e0e7a062f86e0f928f4ddefa6ac4660f":["Ccn2vfEGCKlrAtOp","Jjft7ivlcGchWuPPdeFo2v2S"],"d710a7648fd0e89006e3f6eef0adb2065bde6479225912f93c68be5a69b83f0a":["X/dHRmubZKVLyAaB","8Ao2HG6kn1K/YWd35NsahDnS"],"109fbbfad1219c96c7a8a11aa10f6a0387e552f283c239ffe1e1b215b41adb86":["cI6x2/6E1Wu43nyv","PN7u7LspIU/Nj7t/UdQyCkwl"],"34251513513abc2fa67d7b3d9facb0d207c8d1b1a1249aa935cb3acfdec33653":["STsRIKjd/Iu0KYbO","YYjHK6yamXl5Ut5D2Yp3Su4V"],"9b7bc767004c6ae649d43fa0e3780e168443b964515af9504c5a0139050d382e":["srbutyB0r32p/cj7","LmFM6MXyNIL2Ps3rVpXQVAqI"],"9096d09e5ca5b8c15bbbdff05c4dc15b9951552a2dc3bbca365008de6f0e0994":["OqvELNgK1bzUYhI+","ZUr9svJGZZ7kJ708FGJcOEFE"],"8adc1ef36314c315204f45f82e104717ec27c5e63ef2bd5b52f3a5102d85cb40":["P02qq4FjOjwprJe9","wAfp7GWOlV6Z4dBmHCvDDScu"],"366d539ab8d99f588a9ff56406870ed4990ce3b7a9b1ab4cb779609c4490130c":["pZkLcFe/z2DKXhp1","4IP0XaW/XdUO01Y4bC2vNm6A"],"cfc68699284fabb2cdff8b67ab49093540b49e1b523660d9cacdae0ede9486fa":["VSviE5p5veDhO7Y6","5aNazbAsAJTtuAxUvpAMfopi"],"b002ad4e0849869b74d4d4e80af46a3c8b27a88218b974f9b0583c453894fc54":["s8X8RAfyEyajBWwF","8p47gFvp83SHU7kXEvMp6zxE"],"18229de4c61ca6653ef943ef1df87a2da965d2379cff3a5bb23b65284850729c":["cTI2dfcusUobn2cZ","oa3BDKI5/rf9av2REcdvI44T"],"789c8cbc4fd91beb19009c5cfd13362b989b1f1f611dd46226807c0e68553b2d":["TtxPlNze9eIMX8FX","M6Be0DKQmZaFXGSgH4dpZ4Br"],"9c577737fafcef0512973147e87fa83739541558cd417c895f0b766188bf497e":["dFgq3mdUwE96uelp","D+PmE5eloY3bhiUhAYGEZnq4"],"f580fe702bc5be985f1403623ed52cc1e76e609e2e67edd6d0b3116e17e89ff1":["mN85sXkl9suL9dzw","MfHBnQRRCqWNYSxYsFygpvI/"],"3bcd8c25538544b82530054b4486e456ace064e983110f569b8e03b95ce2d90e":["GKHFiSsbBDBHcH0D","45J0z1E2/7Tus92SM/CsHkvv"],"e44edc6b46333f32fe643c913b56d71c759e0fabc507682667dc8a23a19da768":["tz3WfGSKMSFVWIg7","HsA6G7jQNNalpkElyYGAgk/E"],"9f7b045e09a353233d4e37a882ee9583addaf5c05a89c2370a554dcc416b952c":["bprXkuKnd75UqqvW","bOsQGzFBboVv1DAK+eRf21mV"],"209855272713aec4101e0369d53115fc662ec44638be576755c9efd430989c62":["psaJB4bJL/D80taX","nbTsncvxNqVVpX/x8YGTpuNL"],"2d4b0e3c08407ad599e7d70fa65d5fec751b2a34197193dbca325dd70c685d0a":["nI+IH4tlvOL8nwGI","wi2drZAh2X+bsJYOV7yKjE9L"],"67f358b426d031818ce966a5fab58ebb79de6f80c647ae623678261315c8c68d":["kxMbX2Q1TAxHfVtM","CO1SBDnGXRFkldTiLv+SdDLs"],"10040069d9ae0095af8a79bf45b365f8813eb41b5ebe161bda9f72638d02bd3f":["TH+ZPpy2cWS1+p6Q","l0P6A4p2qdHBljZKEvA2pREV"],"a02ed62579c7a85fec8405ff3bd3056413c23204ee1cad7f5e4a055717396018":["nUCdL7T9JJgtMzPj","LNAG/wU2Ne/so4g0WWDAjugl"],"82cdffca824d86306118c594f900ac17eeb88f4c8d5b8acdd541d37c903ce818":["p7BxMhsWLDAiEDuX","0kPG5PygUUV5b+ReHKyaqMf8"],"f561e3d37dc5d4f79427e149742a625416f23ee6bf7891b6f03150e76fbe1d91":["IRFX5mOf8CK9Ow7m","NIWPQmTLzKxOHgwL7dDw3MDn"],"9fbc057ac7e026acd76f6b14a2696862f3cfd6382e9a1cc77318912c9743353c":["s9k20zTbLmrIKHQT","/Mo5KC1WwJ0EIQxaa3xOIFgV"],"afb2c46961b4cfbadfb712b71877da05fda1d32613a59aba5553eb346a4e0ac3":["kfGXI16UP5V5sIUH","5fgI+8DPk1kZOkFsEU3zdNhC"],"6d4ba2a15ce4a8473002ec2bd7db62be8560192609aa142fc55f8a5f8dbe5570":["5QuZKIzJQ+HTvxKj","GEc7bMcupBKET3l6p19n+F0j"],"ef8da02413f58405c1de365538f8ae3e52ddcc92d2f90d299d9bc4a97c0ee150":["4NSfygp+DG762II9","E/ULAED4uyT1hdEMHEkdIVJj"],"4afcf1292a22e06508b5de769068d43b60d6a4d7f46356ecc05bf71a4a644b66":["z2dyHXWyC1Hf1Zpl","zQlTMt1OzlcxC822W8HQLffc"],"85f05c6e75aa9709f016969bb167e1650e5625c92ea5e48d3f91bcffde161a7b":["JBckGKoPH9mMOv8G","1bJTQyfSiR9sdr3sOJvXQmiS"],"261e171738a6181b721fddb1f7a1b4896e0e158d3351aa241cf2c195315ecb21":["83iMi63hjHvaXrXk","z27PHpOP4QMzearD60NYavYZ"],"72e92d500d9ea24e154ebf0c8673a6e12b5b00c2e7cfd9f80bb673387d376718":["HJiPZPsZLa4in0rH","4Ic/mqMAPUkISyCw2h0nT7il"],"d920b00f75b7eafd9a41d052a5d9c153616b83164f4884a5db6eb93149dd02e6":["AfmLYQqhV6puyw1T","budmmQZgVv65Fke1ldOrNsA+"],"532064c97f5018790895cca1515074202bc40dd5c1b7322d11929443824a3804":["usIYNLR0nWsViGO7","oSzg34osdSKX+VBWkKZXW1H0"],"5482d9fdb76106dcd1ce3998dc4f5c4f0bdc66dd0c2a36023f228371590ada96":["J26UUVclJUp1ccCE","wXl0rL2GcHpNLjP4gdklRhnb"],"7e13ceb01fc98ba4b1cc1b45a7b3ac2611b1660106e5a5e4d69fdfd9be6dad1e":["0jybZaHoV49Ko51p","9stPdxP7dTdzFwG06CzZBoeQ"],"6bfc3fdf36c6293f3e381b1c92076b59920ac87d983c0baf834ec843ab1527bb":["moIrgmK0NlvB7Jig","v05Jkz9aO4LnOJ+clzM9Mv+j"],"81349cb582962036dc83efae3117d83f2df2b333445d4d0b23ad7a51fa4ff0e1":["1e1zGfnEtnCrKXFb","CNzBY0XSxVLBYcg8uOnP6TCr"],"3e849310976cceb5413908b3e4e1efe8bba4a762145a7859db1217dbe21e6b63":["NqXuNMm9N6ogEwMf","7kGyeOzlxW0+JLXFwVM2snZE"],"ad97687de61bac082be921798fb26914d95e970693695bc2a82da70fa31335a9":["9dXIP4rfqvXYuDYq","BVk1GqVYqOv5rWgwGpkaxrRr"],"04d3bc420aebcdc8f0c9cbf8d14753764d4a3210edcd2c9b431b9ddd97390c26":["OwWKj5p6nf61Vyzk","fh4zL19UyJzSnIwP/xe5xNMw"],"9875ba93fe6979a425872025745f3518f68885765170ada9be195a704f67dc61":["ohDpeWPL9n3Ixg8Z","HeOIm8eQqj0Oi2ajuAcLMGWw"],"79a82522d6b7736ca70264af6a5dbae9f05921920a9e331f2bed2bf8a72c7cca":["zs+ODWmoIsMkmOnU","Ygcrl4BhkgTIZhKq5T+BcmrQ"],"d785ab04c6056803c936a45402bef0a8d401cd86bbf464cc9bd5e51ebe7d793d":["IvIWROUl5JMrhmDS","l7obo3hv82LP20uBYVaGFG8q"],"2dceee3aa165e70a07b0405cd47c484eb07f87b17afc59f17309696dee50554e":["xMzo2BLMCuRHYBjw","bijlZFCJCC8wLwNHMJs7/ixN"],"4393ecb46f510b7a4d190bafb1f66d2be50059948e1daaceb6a9e0ae035f0361":["DTuYCZl/5JA9lOAd","pSz80MNq5SO0DhWO4H9Sc/Jy"],"a26c002a2812f2d68ecc8eaa5a72d34a04ac957a024724d9ffe47ad079a9ad77":["W9ia64YMjG+JgGUh","2nmehYMtt83g62oKS9lSAMs2"],"673fdd694e8eab8f7f41b2272a81de1680e73ad6d88ce435af463e82115d72c9":["Gm0soBKJEbnkAtcf","Evk/Abi+iqE/nvYebogkyWX+"],"f09e23b7818818fa297079748873b58306251e9ebaa3337eca6b11ef45672008":["jcXmxboBuNmnvUsx","4Ec1B3kgBg3EkNAjdi+WTV+M"],"64619e445766a73358d909b8690397a64d18c3774d6587f47af68b606d9198dd":["3O+3GDHmqYTe8Uf6","51UZ7tAwsIsj9pCN9FSLcx/3"],"7fc56ca31c26876896fb10d230c83472d5cc087ff52953b0287c3776a5899c9b":["3HVzFYTV/3GeisrM","AQhoYIFJAg7wsCkcOL/E9KN/"],"346b03e9d311499075060e575cf3b108bca773d60771711ce56cf3d6f62f4f9e":["C9RCqFPI0VgoW+3U","EtuyXKIfr4D8rCNRwIrENNV8"],"13966231bd8f63394bd7491c17439a1c7179350f871b2abdd62066203cc85540":["GJRXtGx4ly+fadPA","tb9uSE1BWg5KCVJ3TdR96DHz"],"25fbb6b0e2817e1a353f2b7bfd9a88d628a42c6bb78c770f149d9d6518d3fff4":["iQZsCdyAd9pk/l+1","5XvQ9OP8YWbKlgHCogSpU7IE"],"f849c6ed4774727bcd354e8d4ae22e3edcdba16792fc49a8913d9d8930327c33":["VQBXuKR6cBdGjswg","Q3Oxo6b8XLqnlD4kS/eWtM6V"],"72ffbdd5a25f6149facaa8e49f043927b683a73163bcf6208674d93ee5a438b3":["B3eXQAZNV77Agxfm","0nFFU0oHi7JHpPNd4xMm7uHd"],"86183cdbc72d0a2e13685df3bb786ddecad50d1992e4e423968d979cd74418e3":["eCYCYFIYpAq195aW","u+YFxn9FtNDKMnufLep1ooir"]}</script>
+<script>
+const form = document.querySelector("#consulta");
+const input = document.querySelector("#codigo");
+const status = document.querySelector("#estado");
+const result = document.querySelector("#resultado");
+const grade = document.querySelector("#nota");
+const records = JSON.parse(document.querySelector("#registros").textContent);
+const bytes = (value) => Uint8Array.from(atob(value), character => character.charCodeAt(0));
+let attempt = 0;
+
+function clearResult() {
+  attempt += 1;
+  result.hidden = true;
+  grade.textContent = "";
+  status.textContent = "";
+  input.removeAttribute("aria-invalid");
+}
+
+input.addEventListener("input", clearResult);
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  clearResult();
+  const current = attempt;
+  const code = input.value.replace(/[\s-]/g, "").toUpperCase();
+  if (!/^[0-9A-F]{32}$/.test(code)) {
+    status.textContent = code ? "Revisa el formato de tu código privado." : "Ingresa tu código privado.";
+    input.setAttribute("aria-invalid", "true");
+    input.focus();
+    return;
+  }
+  if (!globalThis.crypto?.subtle) {
+    status.textContent = "Abre la página mediante una conexión HTTPS.";
+    return;
+  }
+  try {
+    const raw = Uint8Array.from(code.match(/../g), part => parseInt(part, 16));
+    const digest = await crypto.subtle.digest("SHA-256", raw);
+    const id = Array.from(new Uint8Array(digest), part => part.toString(16).padStart(2, "0")).join("");
+    if (current !== attempt) return;
+    if (!Object.hasOwn(records, id)) {
+      status.textContent = "No encontramos una nota para ese código.";
+      input.setAttribute("aria-invalid", "true");
+      return;
+    }
+    const [iv, ciphertext] = records[id].map(bytes);
+    const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+    const plaintext = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ciphertext);
+    if (current !== attempt) return;
+    grade.textContent = new TextDecoder().decode(plaintext);
+    input.value = "";
+    result.hidden = false;
+  } catch {
+    if (current === attempt) status.textContent = "No se pudo consultar la nota. Inténtalo de nuevo.";
+  }
+});
+</script>
+</body>
+</html>
